@@ -1,6 +1,7 @@
 export AUTOCONF_H=$(O)/include/generated/autoconf.h
 
-extra_symbols := $(abspath $(O)/../vendor/mediatek/kernel_modules/connectivity/common/Module.symvers)
+MTK_MODULES_ROOT ?= $(O)/../vendor/mediatek/kernel_modules
+extra_symbols := $(abspath $(MTK_MODULES_ROOT)/connectivity/common/Module.symvers)
 
 all: PRIVATE_SYSMBOLS := $(extra_symbols)
 all:

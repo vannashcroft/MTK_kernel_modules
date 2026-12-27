@@ -8,26 +8,27 @@ endif
 ifndef TOP
     TOP := $(srctree)/..
 endif
+MTK_MODULES_ROOT ?= $(TOP)/vendor/mediatek/kernel_modules
 
 # Force build fail on modpost warning
 KBUILD_MODPOST_FAIL_ON_WARNINGS := y
 
 ccflags-y += \
     -I$(srctree)/drivers/misc/mediatek/include/mt-plat \
-    -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/common/common_main/include \
-    -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/common/common_main/linux/include
+    -I$(MTK_MODULES_ROOT)/connectivity/common/common_main/include \
+    -I$(MTK_MODULES_ROOT)/connectivity/common/common_main/linux/include
 
 ifeq ($(CONNAC_VER), 2_0)
-ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/conninfra/include
-ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/conninfra/debug_utility
-ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/conninfra/debug_utility/include
-ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/conninfra/debug_utility/connsyslog
-ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/conninfra/debug_utility/coredump
+ccflags-y += -I$(MTK_MODULES_ROOT)/connectivity/conninfra/include
+ccflags-y += -I$(MTK_MODULES_ROOT)/connectivity/conninfra/debug_utility
+ccflags-y += -I$(MTK_MODULES_ROOT)/connectivity/conninfra/debug_utility/include
+ccflags-y += -I$(MTK_MODULES_ROOT)/connectivity/conninfra/debug_utility/connsyslog
+ccflags-y += -I$(MTK_MODULES_ROOT)/connectivity/conninfra/debug_utility/coredump
 endif
 
 ifneq ($(CONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH),)
 ccflags-y += -DCONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH
-ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/common/debug_utility
+ccflags-y += -I$(MTK_MODULES_ROOT)/connectivity/common/debug_utility
 ccflags-y += -I$(src)/include
 endif
 
