@@ -1,4 +1,5 @@
-extra_symbols := $(abspath $(O)/../vendor/mediatek/kernel_modules/met_drv_v3/Module.symvers)
+MTK_MODULES_ROOT ?= $(O)/../vendor/mediatek/kernel_modules
+extra_symbols := $(abspath $(MTK_MODULES_ROOT)/met_drv_v3/Module.symvers)
 
 all: PRIVATE_SYMBOLS := $(extra_symbols)
 all:
